@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unggah File</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Unggah File</h2>
+    <form action="upload.php" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="fileToUpload" class="custom-file-upload">
+                Pilih file gambar di sini
+            </label>
+            <input type="file" name="fileToUpload" id="fileToUpload" accept="image/*" required>
+        </div>
+        
+        <div id="preview-container">
+            <img id="image-preview" src="#" alt="Pratinjau Gambar">
+        </div>
+
+        <button type="submit" name="submit" class="btn">Unggah File</button>
+    </form>
+
+    <a href="list-file.php" class="btn btn-secondary">Lihat Daftar File Terunggah</a>
+</div>
+
+<script>
+    const fileInput = document.getElementById('fileToUpload');
+    const previewContainer = document.getElementById('preview-container');
+    const imagePreview = document.getElementById('image-preview');
+    const labelInput = document.querySelector('.custom-file-upload');
+
+    fileInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            labelInput.textContent = `Terpilih: ${file.name}`;
+
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.addEventListener('load', function() {
+                    imagePreview.setAttribute('src', this.result);
+                    previewContainer.style.display = 'block';
+                });
+                reader.readAsDataURL(file);
+            } else {
+                previewContainer.style.display = 'none';
+            }
+        } else {
+            labelInput.textContent = 'Pilih file gambar di sini';
+            previewContainer.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>

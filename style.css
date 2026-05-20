@@ -1,0 +1,217 @@
+:root {
+    --bg-main: #fcfaf7; /* Warna latar belakang krem sangat terang (Warm Off-White) */
+    --card-bg: #ffffff; /* Putih bersih untuk kotak utama */
+    --accent: #bca38c; /* Cokelat kopi susu lembut */
+    --accent-hover: #a68d76; /* Cokelat sedikit lebih tua saat di-hover */
+    --danger: #e07a5f; /* Merah bata/terakota lembut */
+    --text-main: #4a4238; /* Tulisan cokelat gelap */
+    --text-muted: #8d8478; /* Tulisan sekunder abu-abu kecokelatan */
+    --border: #ebdcd0; /* Garis tepi tipis warna pastel moka */
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    margin: 0;
+    padding: 50px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(188, 163, 140, 0.15);
+    margin-bottom: 25px;
+    box-sizing: border-box;
+}
+
+h2 {
+    margin-top: 0;
+    color: var(--text-main);
+    font-size: 18px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.form-group {
+    margin: 20px 0;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+/* Kotak tempat memilih file */
+.custom-file-upload {
+    display: block;
+    padding: 16px;
+    background: #fdfbf7;
+    border: 1px dashed var(--accent);
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.custom-file-upload:hover {
+    background: #f5efe9;
+    color: var(--text-main);
+    border-color: var(--accent-hover);
+}
+
+/* Tombol Utama */
+.btn {
+    background-color: var(--accent);
+    color: #ffffff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    width: 100%;
+    transition: background-color 0.2s ease;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+.btn:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Tombol Sekunder / Navigasi */
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    margin-top: 10px;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(188, 163, 140, 0.08);
+    color: var(--accent-hover);
+}
+
+/* Wadah Preview Gambar sebelum Upload */
+#preview-container {
+    margin: 15px 0;
+    display: none;
+    text-align: center;
+    background: #fdfbf7;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+#image-preview {
+    max-width: 100%;
+    max-height: 180px;
+    border-radius: 4px;
+    object-fit: contain;
+}
+
+/* List Hasil Upload berkas */
+.file-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    background: #fdfbf7;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    gap: 15px; /* Memberi jarak aman antara info file dan tombol aksi */
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden; /* Mencegah nama file merusak layout */
+    flex-grow: 1;
+}
+
+.file-thumbnail {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+}
+
+.file-name {
+    font-size: 13px;
+    color: var(--text-main);
+    word-break: break-all;
+    white-space: nowrap;
+    text-overflow: ellipsis; /* Otomatis memotong teks dengan '...' jika terlalu panjang */
+    overflow: hidden;
+}
+
+/* Pembungkus Tombol Aksi */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0; /* Mencegah tombol mengecil atau gepeng */
+}
+
+/* Base Style untuk Tombol Unduh & Hapus di dalam list */
+.btn-action {
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    display: inline-block;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+}
+
+/* Tombol Unduh Spesifik */
+.btn-download {
+    background-color: transparent;
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.btn-download:hover {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+/* Tombol Hapus Spesifik */
+.btn-delete {
+    background-color: transparent;
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.btn-delete:hover {
+    background-color: var(--danger);
+    color: #ffffff;
+}
